@@ -8,7 +8,7 @@ assertion messages and hostnames stay off GitHub.
 The node uses a fine-grained PAT with Actions write permission on this repository.
 Worker Images uses a separate Actions read credential to download the artifacts.
 The workflow dispatch input is a JSON string with a deployment UUID, pool name,
-Worker Images SHA, Ronin SHA, status, and JUnit XML. For a timeout or execution
+Worker Images SHA, Ronin branch and SHA, status, and JUnit XML. For a timeout or execution
 error, the JUnit field is empty.
 
 After upload on `main`, the collector can dispatch the Worker Images report
