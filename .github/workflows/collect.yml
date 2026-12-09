@@ -68,3 +68,20 @@ jobs:
             junit.xml
           if-no-files-found: error
           retention-days: 14
+
+  notify-worker-images:
+    needs: collect
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch Worker Images report
+        env:
+          GH_TOKEN: ${{ secrets.HW_PESTER_WORKER_IMAGES_DISPATCH_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "Worker Images dispatch is disabled until the dispatch secret is configured."
+            exit 0
+          fi
+          gh api --silent --method POST \
+            repos/mozilla-platform-ops/worker-images/actions/workflows/hw-pester-report.yml/dispatches \
+            -f ref=main -f "inputs[collector_run_id]=$GITHUB_RUN_ID"
